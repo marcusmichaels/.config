@@ -1,17 +1,17 @@
 # llama.cpp coding server — backs Zed's "Local Coder" provider.
 # See ~/.config/zed/settings.json → language_models.openai_compatible.
-# Independent of Luna (~/Desktop/luna); it just shares the models dir and
+# Independent of Luna (~/Sites/localluna); it just shares the models dir and
 # llama.cpp build — and can't run beside her models on 24GB (it froze the Mac).
 
 LLM_CODER_PORT=1337
 # Luna's own llama.cpp build: llama-server isn't on PATH
-LLM_CODER_BIN="$HOME/.luna/bin/llama-server"
+LLM_CODER_BIN="$HOME/.localluna/bin/llama-server"
 # Shared with Luna today so nothing has to move. Point this somewhere else if
 # you want the coder's models fully separate — code-llm-download writes here.
-LLM_CODER_MODELS_DIR="$HOME/.luna/models"
+LLM_CODER_MODELS_DIR="$HOME/.localluna/models"
 LLM_CODER_MODEL="$LLM_CODER_MODELS_DIR/Huihui-Qwen3.5-9B-Claude-4.6-Opus-abliterated.i1-Q4_K_M.gguf"
-LLM_CODER_LOG="$HOME/.luna/logs/coder.log"
-LLM_CODER_PID="$HOME/.luna/coder.pid"
+LLM_CODER_LOG="$HOME/.localluna/logs/coder.log"
+LLM_CODER_PID="$HOME/.localluna/coder.pid"
 
 # Start the server in the background and wait until it answers /health.
 # Flags worth remembering:
@@ -29,7 +29,7 @@ code-llm() {
   # Luna's chat model (8085) or image engine (8009) loaded too is more than
   # 24GB of unified memory holds
   if lsof -ti :8085 -sTCP:LISTEN >/dev/null 2>&1 || lsof -ti :8009 -sTCP:LISTEN >/dev/null 2>&1; then
-    echo "Luna's models are running — stop them first (cd ~/Desktop/luna && make stop-all)"
+    echo "Luna's models are running — stop them first (cd ~/Sites/localluna && make stop-all)"
     return 1
   fi
 

@@ -4,7 +4,7 @@
 #   generate -r room.jpg -r sofa.jpg "put the sofa from Picture 2 in the room in Picture 1"
 #   generate -s 1536x1024 -o ~/Desktop/rocket.png "a rocket at dawn"
 generate() {
-  local models=~/.luna/models sd=~/.luna/sd-bin/sd-cli
+  local models=~/.localluna/models sd=~/.localluna/sd-bin/sd-cli
   local out=~/Desktop/generated-$(date +%Y%m%d-%H%M%S).png
   local width=1024 height=1536 sized= preview= opt OPTIND=1 prompt r
   local -a refs args
