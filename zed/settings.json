@@ -38,13 +38,7 @@
       "threshold": "90%"
     },
     "sandbox_permissions": {
-      "network_hosts": [
-        "modest-ui.com",
-        "registry.npmjs.org",
-        "cdn.jsdelivr.net",
-        "developer.mozilla.org",
-        "questbar.app"
-      ]
+      "network_hosts": ["modest-ui.com", "registry.npmjs.org", "cdn.jsdelivr.net", "developer.mozilla.org", "questbar.app"]
     },
     "default_profile": "write",
     "tool_permissions": {
