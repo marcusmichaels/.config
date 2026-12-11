@@ -10,6 +10,12 @@ LLM_CODER_BIN="$HOME/.localluna/bin/llama-server"
 # you want the coder's models fully separate — code-llm-download writes here.
 LLM_CODER_MODELS_DIR="$HOME/.localluna/models"
 LLM_CODER_MODEL="$LLM_CODER_MODELS_DIR/Huihui-Qwen3.5-9B-Claude-4.6-Opus-abliterated.i1-Q4_K_M.gguf"
+# Models by name, for code-llm and chat-llm: `code-llm abliterated`. Either
+# takes a path to any .gguf instead.
+typeset -A LLM_MODELS=(
+  code        "$LLM_CODER_MODEL"
+  abliterated "$LLM_CODER_MODELS_DIR/mradermacher__Huihui-Qwen3.5-9B-abliterated-i1-GGUF/Huihui-Qwen3.5-9B-abliterated.i1-Q4_K_M.gguf"
+)
 LLM_CODER_LOG="$HOME/.localluna/logs/coder.log"
 LLM_CODER_PID="$HOME/.localluna/coder.pid"
 
@@ -22,24 +28,14 @@ LLM_CODER_PID="$HOME/.localluna/coder.pid"
 #   --jinja          use the model's own chat template — required for tool
 #                    calls to format correctly.
 #   -ctk/-ctv q8_0   quantised KV cache; q4_0 halves it again if memory is tight.
-#   code-llm [model.gguf] [context]   context defaults to 65536
+#   code-llm [name|model.gguf] [context]   name from LLM_MODELS (default: code); context defaults to 65536
 code-llm() {
-  local model="${1:-$LLM_CODER_MODEL}" ctx="${2:-65536}"
-
-  # Luna's chat model (8085) or image engine (8009) loaded too is more than
-  # 24GB of unified memory holds
-  if lsof -ti :8085 -sTCP:LISTEN >/dev/null 2>&1 || lsof -ti :8009 -sTCP:LISTEN >/dev/null 2>&1; then
-    echo "Luna's models are running — stop them first (cd ~/Sites/localluna && make stop-all)"
-    return 1
-  fi
+  local model ctx="${2:-65536}"
+  model=$(_llm-model "${1:-code}") || return 1
+  _llm-room || return 1
 
   if [[ -f $LLM_CODER_PID ]] && kill -0 "$(<$LLM_CODER_PID)" 2>/dev/null; then
     echo "already running (PID $(<$LLM_CODER_PID)) — run code-llm-stop first"
-    return 1
-  fi
-
-  if [[ ! -f $model ]]; then
-    echo "model not found: $model"
     return 1
   fi
 
@@ -70,6 +66,35 @@ code-llm() {
     sleep 1
   done
   echo "  still loading after 180s — check: code-llm-log"
+}
+
+# A model's file: a name from LLM_MODELS, or a path
+_llm-model() {
+  local model="${LLM_MODELS[$1]:-$1}"
+  if [[ ! -f $model ]]; then
+    echo "model not found: $model" >&2
+    echo "  names: ${(kj:, :)LLM_MODELS}, or a path to a .gguf" >&2
+    return 1
+  fi
+  print -r -- "$model"
+}
+
+# Luna's chat model (8085) or image engine (8009) loaded too is more than
+# 24GB of unified memory holds
+_llm-room() {
+  if lsof -ti :8085 -sTCP:LISTEN >/dev/null 2>&1 || lsof -ti :8009 -sTCP:LISTEN >/dev/null 2>&1; then
+    echo "Luna's models are running — stop them first (cd ~/Sites/localluna && make stop-all)"
+    return 1
+  fi
+}
+
+# A fresh chat in this terminal, gone when you leave it (Ctrl+C, or /exit).
+#   chat-llm [name|model.gguf] [context]   name from LLM_MODELS (default: abliterated); context defaults to 16384
+chat-llm() {
+  local model ctx="${2:-16384}"
+  model=$(_llm-model "${1:-abliterated}") || return 1
+  _llm-room || return 1
+  "${LLM_CODER_BIN:h}/llama-cli" -m "$model" -c "$ctx" --jinja
 }
 
 code-llm-stop() {
