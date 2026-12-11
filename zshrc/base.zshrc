@@ -1,7 +1,7 @@
 # Turn on in-built zsh autocomplete
 autoload -Uz compinit && compinit
 
-# Open Ffern PR from current branch
+# Open a GitHub PR from the current branch
 # https://github.com/<origin>/pull/new/<branch-name>
 
 function dpr() {

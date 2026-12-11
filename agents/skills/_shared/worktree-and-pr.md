@@ -43,10 +43,10 @@ All edits, commits, and pushes happen inside `$WT`, never the primary checkout.
 ## Building "How to test"
 
 - **Pages affected:** trace importers of the changed file up to page entry points
-  (`apps/ffern.co/src/pages/**`). List the affected routes; if the change is in a
+  (the repo's route/page directory, e.g. `apps/<app>/src/pages/**` or `app/**`). List the affected routes; if the change is in a
   widely-used leaf component, name the most relevant pages and say it's shared.
-- **Tester state:** infer required auth/user state from those pages (portal →
-  logged-in member; checkout → active basket; marketing → "None").
+- **Tester state:** infer required auth/user state from those pages (account
+  area → logged-in user; checkout → active basket; marketing → "None").
 - **Storybook:** if the changed component has a `.stories.tsx` sibling, link its
   story (see preview resolution below); omit otherwise.
 
@@ -64,12 +64,14 @@ bounded to ~90s, never block longer.
    ```
    (Or read `gh pr view <num> --json statusCheckRollup` and take the Vercel checks'
    `targetUrl`s.)
-3. Match by project: **`ffern-ui`** = Storybook, **`ffern.co`** = app. Team scope `ffern`.
+3. Match by project: the Storybook deployment (project name usually contains
+   `storybook` or `ui`) vs the app deployment. If unsure, list each preview URL
+   with its project name.
 4. Compose deep links and `gh pr edit <num> --body-file <updated>`:
-   - App page: `<ffern.co-url>/<affected-route>`
-   - Storybook: `<ffern-ui-url>/?path=/story/<storyId>` where `storyId` = kebab-cased
-     story `title` + `--<export>` (e.g. `title: "Components/FfernButton"` →
-     `components-ffernbutton--default`).
+   - App page: `<app-preview-url>/<affected-route>`
+   - Storybook: `<storybook-preview-url>/?path=/story/<storyId>` where `storyId` =
+     kebab-cased story `title` + `--<export>` (e.g. `title: "Components/Button"` →
+     `components-button--default`).
 5. **Fallback:** if not READY within the window, write
    `App & Storybook previews: see the Vercel checks on this PR.` Don't block.
 

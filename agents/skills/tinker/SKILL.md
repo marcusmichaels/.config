@@ -93,7 +93,7 @@ Like a PR I opened by hand, framed for a behaviour-*changing* fix.
   `gh pr create --assignee "@me"`; no labels.
 - **Branch:** `fix/<slug>` (or `feat/`/`chore/` if clearly otherwise).
 - **Title:** Conventional Commits — e.g.
-  `fix: stop portal showing returns window closed when it is open`.
+  `fix: stop account page showing order as cancelled when it is active`.
 - **Body — three sections, no footer:**
 
   ```markdown

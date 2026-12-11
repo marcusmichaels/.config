@@ -65,13 +65,7 @@
               "pattern": "^git\\s+log(\\s|$)"
             },
             {
-              "pattern": "^cd\\s+ui/migrate\\-info\\-button(\\s|$)"
-            },
-            {
               "pattern": "^git\\s+status(\\s|$)"
-            },
-            {
-              "pattern": "^cd\\s+ui/migrate\\-toast/apps/ffern\\.co(\\s|$)"
             },
             {
               "pattern": "^sed\\b"
@@ -81,9 +75,6 @@
             },
             {
               "pattern": "^gh\\s+pr(\\s|$)"
-            },
-            {
-              "pattern": "^cd\\s+ui/migrate\\-page\\-header(\\s|$)"
             },
             {
               "pattern": "^head\\b"
@@ -137,14 +128,6 @@
   "theme": "Synthwave84 High Contrast",
   "prettier": { "trailingComma": "none" },
   "context_servers": {
-    "brandwatch-social": {
-      "command": "node",
-      "args": ["/Users/marcusmichaels/Desktop/brandwatch-mcp/dist/servers/social.js"]
-    },
-    "brandwatch-team": {
-      "command": "node",
-      "args": ["/Users/marcusmichaels/Desktop/brandwatch-mcp/dist/servers/team.js"]
-    },
     "MCP_DOCKER": {
       "enabled": false,
       "command": "docker",

@@ -159,8 +159,8 @@ Reads like a PR I opened by hand.
   ```
 
 Build "Pages affected" by tracing importers of the changed file up to page entry
-points (`apps/ffern.co/src/pages/**`). Infer "Tester state" from those pages
-(portal → logged-in member; checkout → active basket; marketing → None).
+points (the repo's route/page directory). Infer "Tester state" from those pages
+(account area → logged-in user; checkout → active basket; marketing → None).
 
 ## Resolving preview links
 

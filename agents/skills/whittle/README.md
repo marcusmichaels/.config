@@ -26,13 +26,12 @@ An interactive permission prompt would stall an unattended run, so start the
 session with the tools it needs pre-allowed: `git`, `gh`, `turbo`/`tsc`, and file
 edits. Either run in a trusted/allowlisted session or pre-approve those tools.
 
-## Per-repo config (ffern defaults)
+## Preview links
 
-whittle resolves preview links from the PR's Vercel deployment statuses. For the
-ffern monorepo:
+whittle resolves preview links from the PR's deployment statuses (e.g. Vercel).
+If the repo deploys a Storybook project, its deployment is used for story deep
+links (`/?path=/story/<storyId>`); the app deployment is used for page links
+(the affected route appended).
 
-- Vercel team scope slug: `ffern`
-- Storybook project: `ffern-ui` (deep links use `/?path=/story/<storyId>`)
-- App project: `ffern.co` (deep links append the affected route)
-
-In a repo without these, the Storybook/preview lines are simply omitted.
+In a repo without preview deployments, the Storybook/preview lines are simply
+omitted.

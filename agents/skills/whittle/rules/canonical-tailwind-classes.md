@@ -15,7 +15,8 @@ Repo has a Tailwind config (e.g. `packages/tailwind-config/` or a
 `tailwind.config.*` / `@theme` in CSS). If absent, this rule finds nothing.
 
 ## In scope
-Files under `apps/ffern.co/**` and `packages/ffern-components/**`. Spacing/sizing
+App and component source files (e.g. `apps/**`, `packages/**`, `src/**` — whatever
+the repo uses). Spacing/sizing
 prefixes only: `m,mx,my,mt,mr,mb,ml,ms,me, p,px,py,pt,pr,pb,pl,ps,pe, gap,gap-x,
 gap-y, space-x,space-y, w,h,size,min-w,max-w,min-h,max-h, top,right,bottom,left,
 start,end, inset,inset-x,inset-y, translate-x,translate-y, scroll-m*,scroll-p*`.
@@ -29,7 +30,7 @@ Preserve variant chains (`md:`, `hover:`…), the negative prefix, and trailing 
 
 ## Find
 ```sh
-rg -n -e '(^|[\s"'"'"'`])(-?)(m|mx|my|mt|mr|mb|ml|p|px|py|pt|pr|pb|pl|gap|gap-x|gap-y|space-x|space-y|w|h|size|min-w|max-w|min-h|max-h|top|right|bottom|left|inset|translate-x|translate-y)-\[\d+px\]' apps/ffern.co packages/ffern-components | head
+rg -n -e '(^|[\s"'"'"'`])(-?)(m|mx|my|mt|mr|mb|ml|p|px|py|pt|pr|pb|pl|gap|gap-x|gap-y|space-x|space-y|w|h|size|min-w|max-w|min-h|max-h|top|right|bottom|left|inset|translate-x|translate-y)-\[\d+px\]' --glob '*.{ts,tsx,js,jsx,vue,svelte,astro,html}' . | head
 ```
 
 ## Guards (skip if any apply)
